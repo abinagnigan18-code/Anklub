@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>LARS Shop</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHxuGNSHTINSkWVNtFhPkxgbOxhKoPUJiO-_5J3a7ezVaaygoY0fxR2oY&s=10") no-repeat center/cover;
+}
+
+/* Top Branding Bar */
+.navbar {
+  background: rgba(0,0,0,0.8);
+  color: white;
+  padding: 15px;
+  font-size: 28px;
+  text-align: center;
+  letter-spacing: 3px;
+  <div class="navbar">
+  LARS
+  <button onclick="adminLogin()" style="float:right;">Admin</button>
+</div>
+<div style="text-align:center; margin:10px;">
+  <button id="addBtn" onclick="addProduct()" style="display:none;">Add Product</button>
+</div>
+}
+
+/* Product Section */
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Product Card */
+.product {
+  background: white;
+  margin: 15px;
+  padding: 15px;
+  width: 220px;
+  text-align: center;
+  border-radius: 10px;
+}
+
+.product img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+/* Buttons */
+button {
+  margin: 5px;
+  padding: 8px 12px;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.book {
+  background: black;
+  color: white;
+}
+
+.delete {
+  background: red;
+  color: white;
+}
+let isAdmin = false;
+
+function adminLogin() {
+  let password = prompt("Enter Admin Password:");
+
+  if (password === "1234") { // change password here
+    isAdmin = true;
+    alert("Admin Mode Activated");
+
+    // Show delete buttons
+    let deletes = document.querySelectorAll(".delete");
+    deletes.forEach(btn => btn.style.display = "inline-block");
+
+    // Show add button
+    document.getElementById("addBtn").style.display = "inline-block";
+
+  } else {
+    alert("Wrong Password");
+  }
+  function addProduct() {
+  let name = prompt("Enter product name:");
+  let price = prompt("Enter price:");
+  let img = prompt("Enter image URL:");
+
+  let productHTML = `
+    <div class="product">
+      <img src="${img}">
+      <h3>${name}</h3>
+      <p>₹${price}</p>
+      <button class="book" onclick="bookNow()">Book</button>
+      <button class="delete" onclick="deleteItem(this)" style="display:inline-block;">Delete</button>
+    </div>
+  `;
+
+  document.getElementById("productList").innerHTML += productHTML;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+  LARS
+</div>
+
+<div class="container" id="productList">
+
+  <div class="product">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKAdfVCNbbWVJTo5Cl6KAcbsRZZC-U6BjaLxoA83oInA&s=10">
+    <h3>Stylish Dress</h3>
+    <p>₹999</p>
+    <button class="book" onclick="bookNow()">Book</button>
+    <button class="delete" onclick="deleteItem(this)" style="display:none;">Delete</button>
+  </div>
+
+  <div class="product">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7br7FvLMXlccoPXYG1hiF_X0RTP1b1yoG42KHv6XBoA&s">
+    <h3>Casual Wear</h3>
+    <p>₹799</p>
+    <button class="book" onclick="bookNow()">Book</button>
+    <button class="delete" onclick="deleteItem(this)" style="display:none;">Delete</button>
+  </div>
+
+  <div class="product">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcq2ZmiDWG_UdvCimnckLNnyQA_VCJrXik4msYWGb_6SeiPjjGi2czi2LV&s=10">
+    <h3>Party Dress</h3>
+    <p>₹1299</p>
+    <button class="book" onclick="bookNow()">Book</button>
+    <button class="delete" onclick="deleteItem(this)" style="display:none;">Delete</button>
+  </div>
+  <div class="product">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdIPM_L2DCZnAS3mTXUGaa5eiia3ERlTvBFXq5nuR6448Bdi2EWiyeYs6p&s=10">
+    <h3>Party Dress</h3>
+    <p>₹700</p>
+    <button class="book" onclick="bookNow()">Book</button>
+    <button class="delete" onclick="deleteItem(this)" style="display:none;">Delete</button>
+  </div>
+    <div class="product">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8c9UBtUtJ83Zli6fyEPbAQZJAgZasgN6vRI4NrngLlropEb8JQCGexyM&s=10">
+    <h3>Party Dress</h3>
+    <p>₹569</p>
+    <button class="book" onclick="bookNow()">Book</button>
+    <button class="delete" onclick="deleteItem(this)" style="display:none;">Delete</button>
+  </div>
+    <div class="product">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfKBMd8Cpg7i4t_Bxh2UqrmaeJ2MrcYySpAJlRcCPlHyu3TgQ6-UAgYjhW&s=10">
+    <h3>Party Dress</h3>
+    <p>₹690</p>
+    <button class="book" onclick="bookNow()">Book</button>
+    <button class="delete" onclick="deleteItem(this)" style="display:none;">Delete</button>
+  </div>
+    
+    <div class="product">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdukpUOoxuPEc6Pby0wT4Ubrj72SKuCS-QpG7ewALyZg&s=10">
+    <h3>Party Dress</h3>
+    <p>₹469</p>
+    <button class="book" onclick="bookNow()">Book</button>
+    <button class="delete" onclick="deleteItem(this)" style="display:none;">Delete</button>
+  </div>
+  <div class="product">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnuikndmBxDZc5OazUICj8lwim5RkOCDvp5T4XEoL9IrExZjo17Dq2HToO&s=10">
+    <h3>Party Dress</h3>
+    <p>₹499</p>
+    <button class="book" onclick="bookNow()">Book</button>
+    <button class="delete" onclick="deleteItem(this)" style="display:none;">Delete</button>
+  </div>
+  <div class="product">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXOdObnXCaZBQlFFKXaB3kJ0N0QIzeh-o3cvQuciZHyIMTRKjD2u6TftY&s=10">
+    <h3>Party Dress</h3>
+    <p>499</p>
+    <button class="book" onclick="bookNow()">Book</button>
+    <button class="delete" onclick="deleteItem(this)" style="display:none;">Delete</button>
+  </div>
+  <div class="product">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaHkgMSk2UGdTBSNpqTYcYxjTWqqdDqqdZaQvAnXl-fCI_ammV-bUwaTw&s=10">
+    <h3>Party Dress</h3>
+    <p>₹500</p>
+    <button class="book" onclick="bookNow()">Book</button>
+    <button class="delete" onclick="deleteItem(this)" style="display:none;">Delete</button>
+  </div>
+  <div class="product">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEJ2eto447MylfS2HYu97Ix4o05FAxSRS1zBQsT6SiaA&s=10">
+    <h3>Party Dress</h3>
+    <p>₹689</p>
+    <button class="book" onclick="bookNow()">Book</button>
+    <button class="delete" onclick="deleteItem(this)" style="display:none;">Delete</button>
+  </div>
+  <div class="product">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsro046peK009TLa2psvS7mcVjXrMRByTgAiRQYGPrN3cKewVShP29gMNe&s=10">
+    <h3>Party Dress</h3>
+    <p>₹569</p>
+    <button class="book" onclick="bookNow()">Book</button>
+    <button class="delete" onclick="deleteItem(this)" style="display:none;">Delete</button>
+  </div>
+
+
+<script>
+function bookNow() {
+  window.location.href = "checkout.html";
+}
+
+/* Delete Product */
+function deleteItem(btn) {
+  btn.parentElement.remove();
+}
+</script>
+
+</body>
+</html>
